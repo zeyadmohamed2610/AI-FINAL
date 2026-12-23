@@ -51,6 +51,12 @@ export function BayesLab() {
         </button>
       </div>
 
+      <div className="rounded-xl border border-[#222E3E] bg-[#0D1117] p-4 text-sm leading-relaxed text-[#C4D0DC]">
+        {isEn
+          ? 'Bayes’ rule updates a prior belief using new evidence. P(A) is the chance before the test, P(B|A) is sensitivity, and P(B|¬A) is the false-positive rate. The posterior P(A|B) equals the true-positive probability divided by all positive-test probability.'
+          : 'قاعدة بايز بتحدث الاعتقاد المبدئي حسب دليل جديد: P(A) احتمال الحالة قبل الاختبار، وP(B|A) دقة اكتشاف المرض، وP(B|¬A) احتمال الإيجابي الكاذب عند السليمين. النتيجة النهائية P(A|B) هي احتمال إن الشخص مريض فعلاً وسط كل النتايج الإيجابية.'}
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Controls */}
         <div className="lg:col-span-5 space-y-5">
@@ -220,6 +226,11 @@ export function PriorityLab() {
           {isEn
             ? 'Pick a preset from the university case study or adjust scores (1–5) to inspect P.'
             : 'اختار تنبيه جاهز من دراسة حالة الجامعة أو عدّل القيم (1–5) وشوف النتيجة.'}
+        </p>
+        <p className="text-sm leading-relaxed text-[#C4D0DC] rounded-xl border border-[#222E3E] bg-[#0D1117] p-4">
+          {isEn
+            ? 'The score combines four factors: severity measures damage, exposure measures vulnerability, confidence measures evidence quality, and time sensitivity measures urgency. The weighted formula gives higher severity and exposure the largest influence.'
+            : 'الدرجة بتجمع أربع عوامل: الخطورة وبتقيس حجم الضرر، والتعرض وبيشير لمدى قابلية الاستغلال، والثقة وبتقيس قوة الدليل، وحساسية الوقت وبتقيس الاستعجال. المعادلة الموزونة بتدي الخطورة والتعرض أعلى تأثير.'}
         </p>
         <div className="flex flex-wrap gap-2 pt-1">
           {PRIORITY_PRESETS.map((p) => (
@@ -461,6 +472,12 @@ export function AutogradTensorLab() {
             y = 3x² + 2x
           </button>
         </div>
+      </div>
+
+      <div className="rounded-xl border border-[#222E3E] bg-[#0D1117] p-4 text-sm leading-relaxed text-[#C4D0DC]">
+        {isEn
+          ? 'Forward pass evaluates the formula and produces y. Backward pass calls y.backward(), traverses the operations in reverse, and applies the chain rule to calculate x.grad. A tensor stores a multidimensional array; shape describes its dimensions and ndim counts those dimensions.'
+          : 'Forward Pass بيحسب المعادلة وينتج y. أما Backward Pass فبيشغّل y.backward() ويرجع عكس العمليات ويطبق قاعدة السلسلة عشان يحسب x.grad. الـ Tensor عبارة عن مصفوفة متعددة الأبعاد؛ الـ shape بيقول أبعادها والـ ndim بيعد الأبعاد دي.'}
       </div>
 
       <div className="space-y-3">

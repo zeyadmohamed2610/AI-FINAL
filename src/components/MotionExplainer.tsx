@@ -26,6 +26,8 @@ interface CompMeta {
   titleEn: string;
   caption: string;
   captionEn: string;
+  explanation: string;
+  explanationEn: string;
 }
 
 const COMPOSITIONS: CompMeta[] = [
@@ -38,6 +40,8 @@ const COMPOSITIONS: CompMeta[] = [
     titleEn: 'How does an AI system perceive and act in a loop?',
     caption: 'الوكيل بيحس بالبيئة (Sense)، يحلل (Reason)، ياخد قرار (Act)، ويطوّر نفسه بالتغذية الراجعة (Feedback).',
     captionEn: 'An agent senses its environment, reasons over inputs, acts to achieve a goal, and improves via feedback.',
+    explanation: 'الاستشعار يجمع بيانات البيئة، والتحليل يحوّلها لمعلومة، والتنفيذ ينفذ فعلًا واحدًا، والتغذية الراجعة تقارن النتيجة بالهدف لتتحسن الخطوات القادمة.',
+    explanationEn: 'Sensing gathers environment data, reasoning turns it into a decision, acting executes one action, and feedback compares the result with the goal so future steps improve.',
   },
   {
     id: 'strips',
@@ -48,6 +52,8 @@ const COMPOSITIONS: CompMeta[] = [
     titleEn: 'Why action order matters — Pre / Add / Del',
     caption: 'متقدرش تنفذ Escalate أو Document قبل ما ValidateLogs تتحقق كـ Precondition في الحالة s₁.',
     captionEn: 'You cannot run Escalate or Document until ValidateLogs establishes its precondition in state s₁.',
+    explanation: 'Precondition هي الشروط قبل الفعل، Add تضيف حقائق بعد نجاحه، وDel تحذف حقائق قديمة. الخطة صالحة فقط إذا كل فعل متنفذ في حالة تحقق شروطه ويصل للأهداف.',
+    explanationEn: 'A precondition must hold before an action. Add creates new facts after success, while Del removes old facts. A plan is valid only when every action is applicable and the result satisfies the goal.',
   },
   {
     id: 'bayes',
@@ -58,6 +64,8 @@ const COMPOSITIONS: CompMeta[] = [
     titleEn: 'Why is 90% accuracy misleading for a rare disease?',
     caption: 'بعد ما نحسب P(B) = 0.0585 بالمعادلة المظبوطة، الاحتمال الحقيقي بيطلع 15.38% مش 90%.',
     captionEn: 'After computing P(B) = 0.0585 accurately, the real posterior probability is 15.38%, not 90%.',
+    explanation: 'نبدأ بمعتقد مسبق P(A)، نضربه في دقة كشف المرض، ونقسم على احتمال الحصول على نتيجة إيجابية من كل الحالات. لذلك نادرًا ما يكون أي نتيجة إيجابية بعدها معناها المرض أكيد.',
+    explanationEn: 'We start with prior belief P(A), combine it with test sensitivity, and divide by the total probability of a positive result. This prevents a test from being interpreted without the disease prevalence.',
   },
   {
     id: 'autograd',
@@ -68,6 +76,8 @@ const COMPOSITIONS: CompMeta[] = [
     titleEn: 'How does PyTorch compute derivatives automatically?',
     caption: 'Forward pass بيحسب y = x² + 3 = 7، وبعدها backward() بترجع المشتقة dy/dx = 2x = 4.',
     captionEn: 'The forward pass computes y = x² + 3 = 7, then backward() propagates dy/dx = 2x = 4.',
+    explanation: 'PyTorch يبني Computational Graph أثناء الحساب الأمامي، وبعد y.backward() يمشي بالعكس ويطبق قاعدة السلسلة لكل عملية، فيخزن مقدار تأثير x في x.grad.',
+    explanationEn: 'PyTorch builds a computational graph during the forward pass, then y.backward() traverses it in reverse, applies the chain rule, and stores the result of how x affects y in x.grad.',
   },
 ];
 
@@ -137,9 +147,9 @@ export function MotionExplainer({ initialComp = 'agent' }: MotionExplainerProps)
         <div className="flex items-center gap-2.5 text-sm">
           <Film className="w-4 h-4 text-[#F0A500] shrink-0" />
           <span className="font-bold text-[#E6EDF3]">
-            {isEn ? 'Interactive Motion Studio' : 'استوديو الموشن جرافيك التفاعلي'}
+            {isEn ? 'Interactive AI Concept Explainer' : 'شرح مفاهيم الذكاء الاصطناعي التفاعلي'}
           </span>
-          <span className="hidden sm:inline text-xs font-mono text-[#6E7B8B]" dir="ltr">30 FPS · Kinetic Timeline</span>
+          <span className="hidden sm:inline text-xs font-mono text-[#6E7B8B]" dir="ltr">Step-by-step Timeline</span>
         </div>
 
         {/* Composition Tabs with shared layoutId indicator */}
@@ -211,6 +221,9 @@ export function MotionExplainer({ initialComp = 'agent' }: MotionExplainerProps)
         {/* Bottom kinetic caption */}
         <p className="mt-4 text-xs sm:text-sm text-[#9BA7B6] leading-relaxed border-t border-[#222E3E]/80 pt-3">
           {isEn ? activeComp.captionEn : activeComp.caption}
+        </p>
+        <p className="mt-2 text-sm text-[#C4D0DC] leading-relaxed">
+          {isEn ? activeComp.explanationEn : activeComp.explanation}
         </p>
       </div>
 

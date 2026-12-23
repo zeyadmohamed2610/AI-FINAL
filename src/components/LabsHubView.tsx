@@ -26,7 +26,9 @@ export function LabsHubView() {
       </RevealSection>
 
       <RevealSection className="space-y-2">
-        <div className="text-xs font-mono text-[#F0A500]">Kinetic Motion Studio · 30 FPS Interactive Explainer</div>
+        <div className="text-xs font-mono text-[#F0A500]">
+          {isEn ? 'Interactive Explainer · Step-by-Step Concepts' : 'شرح تفاعلي · خطوات المفاهيم بالتفصيل'}
+        </div>
         <MotionExplainer initialComp="bayes" />
       </RevealSection>
 
