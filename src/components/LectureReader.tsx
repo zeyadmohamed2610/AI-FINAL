@@ -300,16 +300,26 @@ export function LectureReader({
                   </div>
 
                   {sec.formula && (
-                    <div className="my-5 p-5 sm:p-6 rounded-xl bg-[#0D1117] border border-[#38BDF8]/35 text-center space-y-2.5">
+                    <div className="my-5 p-5 sm:p-6 rounded-xl bg-[#0D1117] border border-[#38BDF8]/35 text-center space-y-4">
                       <div
-                        className="font-math text-xl sm:text-2xl font-semibold text-[#7DD3FC] overflow-x-auto py-1"
+                        className="font-math text-xl sm:text-2xl font-semibold text-[#7DD3FC] overflow-x-auto py-2"
                         dir="ltr"
                       >
                         {sec.formula.expression}
                       </div>
-                      <p dir={isEn ? 'ltr' : 'rtl'} className="text-xs sm:text-[13px] text-[#9BA7B6] leading-relaxed">
-                        <MathText text={sec.formula.explanation} />
-                      </p>
+                      <div
+                        dir={isEn ? 'ltr' : 'rtl'}
+                        className={`grid grid-cols-1 sm:grid-cols-2 gap-2 text-start ${alignClass}`}
+                      >
+                        {sec.formula.explanation.split('·').filter(Boolean).map((part, idx) => (
+                          <div
+                            key={idx}
+                            className="rounded-lg border border-[#222E3E] bg-[#111821] px-3 py-2.5 text-xs sm:text-[13px] text-[#C4D0DC] leading-7"
+                          >
+                            <MathText text={part.trim()} />
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
 
@@ -395,7 +405,7 @@ export function LectureReader({
                         <CalloutIcon className="w-4 h-4 shrink-0" />
                         <span><MathText text={sec.callout.title} /></span>
                       </div>
-                      <p className="text-sm text-[#DCE3EB] leading-7">
+                      <p className="text-sm text-[#DCE3EB] leading-8 overflow-wrap-anywhere [text-wrap:pretty]">
                         <MathText text={sec.callout.text} />
                       </p>
                     </div>

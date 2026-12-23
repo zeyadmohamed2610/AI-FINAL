@@ -70,7 +70,10 @@
     direction: ltr;
     display: inline-block;
     font-size: 0.96em;
-    line-height: 1.45;
+    line-height: 1.75;
+    vertical-align: baseline;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .tech-inline {
@@ -79,7 +82,11 @@
     color: #E6EDF3;
     unicode-bidi: isolate;
     direction: ltr;
-    display: inline;
+    display: inline-block;
+    line-height: 1.75;
+    vertical-align: baseline;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .tabular-nums {
