@@ -1,11 +1,19 @@
-<div align="center">
+# CST303 — AI Study Hub (دليل زياد التمساح)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+موقع شرح تفاعلي بالكامل لمادة **الذكاء الاصطناعي (CST303)** — د. محمد رمضان، جامعة حلوان التكنولوجية الدولية (2026/2027).  
+مكتوب بأسلوب طالب لطالب بالعامية المصرية، ومغطي المحاضرات المرفقة بالكامل: **Lecture 1, 2, 4, 5, 7, 8**.
 
-  <h1>Built with AI Studio</h2>
+## تشغيل محلياً
+```bash
+npm install
+npm run dev
+```
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## رفع الموقع على GitHub Pages
+الموقع مجهز بالكامل للرفع كـ Static Site على GitHub Pages (`base: './'` + Hash routing):
+1. ارفع الملفات على Repository جديد على GitHub (فرع `main`).
+2. ادخل على **Settings → Pages**.
+3. في خانة **Source** اختار **GitHub Actions**.
+4. الـ Workflow الموجود في `.github/workflows/deploy.yml` هيبني ويرفع الموقع تلقائياً.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+إعداد: **ZEYAD ELTMSAH**
